@@ -1,0 +1,21 @@
+There are many built-in providers in photonemitter. Some information on how to use them is as follows::
+
+Apps
+----
+The AppsProvider is a fuzzy searcher for XDG applications.
+
+Installation:
+Simply add the provider and it will work properly.
+
+OpenSearch
+----------
+This provider lets you get search suggestions and open search pages with the default browser. For example, type in a Google search and it will give you suggestions for what you typed in, then when you select the result, it will open in a browser.
+
+Required parameters:
+
+suggestions_template
+    A URL to GET JSON from for suggestions. This JSON should be compliant to the `OpenSearch suggestion extension`__.
+
+.. _OpenSearch suggestion extension: http://www.opensearch.org/Specifications/OpenSearch/Extensions/Suggestions/1.1
+
+__ OpenSearch suggestion extension_
