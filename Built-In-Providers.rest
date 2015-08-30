@@ -14,8 +14,25 @@ This provider lets you get search suggestions and open search pages with the def
 Required parameters:
 
 suggestions_template
-    A URL to GET JSON from for suggestions. This JSON should be compliant to the `OpenSearch suggestion extension`__.
+    A URL to GET JSON from for suggestions. This JSON should be compliant to the `OpenSearch suggestion extension`_. ``{search_term}`` is replaced with the search term provided.
 
 .. _OpenSearch suggestion extension: http://www.opensearch.org/Specifications/OpenSearch/Extensions/Suggestions/1.1
 
-__ OpenSearch suggestion extension_
+search_template
+    The URL to be opened with ``search_cmd``. As with suggestions_templates, ``{search_term}`` is replaced with the search term.
+
+search_cmd
+    The command to be sent to standard output (usually piped to sh). ``{url}`` is replaced with the URL being opened. Defaults to ``xdg-open '{url}'``, which should work for most people.
+
+Exec
+----
+``ExecProvider`` allows you to execute the search term as a command.
+
+Parameters:
+
+terminal_cmd
+    If this is provided, it adds an extra result that allows opening the search term in a terminal. ``{cmd}`` is replaced with the command to be executed. For example, for urxvt, ``terminal_cmd`` would be ``urxvt -e '{cmd}'``.
+
+Calc
+----
+A simple provider that pipes whatever's passed to it into ``bc``.
