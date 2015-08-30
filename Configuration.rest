@@ -1,6 +1,10 @@
 Configuration in photonemitter is done in a JSON file. The location of this file is ``$XDG_CONFIG_HOME/photonemitter/config.json``. ``$XDG_CONFIG_HOME`` is typically ``~/.config``.
 
-Currently, the only top level configuration object is ``providers``. This is an array of objects, one for each Provider that you're using. Each object requires the following properties:
+Currently, the only top level configuration object is ``providers``. This is an array of objects, one for each Provider that you're using. 
+
+They are evaluated from top to bottom. Therefore, you should put your ``AppsProvider`` at the bottom of the list so that all the other keyword-activated providers take precedence over it.
+
+Each object requires the following properties:
 
 klass
     The class (in module.class notation, such as ``photonemitter.providers.apps.AppsProvider``)
