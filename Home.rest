@@ -1,0 +1,3 @@
+Welcome to the photonemitter wiki!
+
+Here you will find information on configuration and built in modules.
